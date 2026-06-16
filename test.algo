@@ -1,0 +1,26 @@
+ALGORITHM counter
+VAR
+    x :STRING
+    cl,cm,cv :INTEGER
+    i :INTEGER
+BEGIN
+    REPEAT
+        PRINT("Enter a sentence that ends with a period :")
+        READ(x)
+    UNTIL x[-1] = "."
+    cm := 1
+    cv := 0
+    i := 0
+    cl := length(x)
+    FOR i := 0 TO length(x)-1 DO
+        IF x[i] = " " THEN
+            cm := cm + 1
+        ELSEIF upper(x[i]) in ["A", "E", "I", "O", "U"] THEN
+            cv := cv + 1
+        ENDIF
+    ENDFOR
+    PRINT("Number of characters: ", cl)
+    PRINT("Number of words: ", cm)
+    PRINT("Number of vowels: ", cv)
+
+END
